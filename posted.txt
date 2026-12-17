@@ -1,13 +1,3 @@
-1797436190|https://www.flipkart.com/priniti-anarkali-gown/p/itmef4fc721ed1d1?pid=GWNHM2XQFTCVRVU7|354
-1797436194|https://www.flipkart.com/tanvastya-flared-a-line-gown/p/itmf0973392b3c53?pid=GWNHNYQ4ZW6JUWXF|341
-1797436198|https://www.flipkart.com/kurthit-anarkali-gown/p/itm78432397027cd?pid=GWNHNMQ9GNKJ6HFU|281
-1797436201|https://www.flipkart.com/dhviraelegance-anarkali-gown/p/itm5c43f8edf8fc2?pid=GWNHHF6B89JNZHVB|391
-1797436205|https://www.flipkart.com/priniti-anarkali-gown/p/itm996f683134150?pid=GWNHMFVWBVBTDVFP|353
-1797436209|https://www.flipkart.com/nikhat-anarkali-gown/p/itm9642b8392dd08?pid=GWNGRRXEBBKHUSTD|277
-1797436213|https://www.flipkart.com/kivicreations-straight-gown/p/itm416d3049727a5?pid=GWNHHHCYK7RGMGCR|357
-1797436217|https://www.flipkart.com/nautiful-flared-a-line-gown/p/itm7db96b9ab3f52?pid=GWNHJJW6H6WDJ4PS|403
-1797436221|https://www.flipkart.com/eshanay-enterprise-flared-a-line-gown/p/itm887d6be8520e6?pid=GWNGX58GJKE6FAUM|420
-1797436225|https://www.flipkart.com/priniti-anarkali-gown/p/itm7ec30c6bb14dd?pid=GWNHM2XVX43ZRRMH|353
 1797436228|https://www.flipkart.com/fashionhub-flared-a-line-gown/p/itm60a153182bb0d?pid=GWNHNZ7BVXVW8BSG|341
 1797436232|https://www.flipkart.com/luminary-anarkali-gown/p/itm526d0bc5441be?pid=GWNHG2PG4QPSGZ7K|304
 1797436236|https://www.flipkart.com/nandi-flared-a-line-gown/p/itmbc13c6ebf91e3?pid=GWNGGD248ZSBGZGZ|274
@@ -175,3 +165,13 @@
 1797500318|https://www.flipkart.com/jc-clothing-flared-a-line-gown/p/itm9f7d35a83fc37?pid=GWNGH8CQHDE8WF7C|425
 1797500322|https://www.flipkart.com/dharma-fashion-anarkali-gown/p/itmb4fa031553843?pid=GWNHK8DVGG2NF2HV|416
 1797500326|https://www.flipkart.com/adhi-shree-fashion-anarkali-gown/p/itm7bdfcf09e7972?pid=GWNHHZ272YDMNDFR|389
+1797524310|https://www.flipkart.com/priniti-anarkali-gown/p/itmef4fc721ed1d1?pid=GWNHM2XQFTCVRVU7|354
+1797524313|https://www.flipkart.com/tanvastya-flared-a-line-gown/p/itmf0973392b3c53?pid=GWNHNYQ4ZW6JUWXF|341
+1797524319|https://www.flipkart.com/kurthit-anarkali-gown/p/itm78432397027cd?pid=GWNHNMQ9GNKJ6HFU|281
+1797524323|https://www.flipkart.com/dhviraelegance-anarkali-gown/p/itm5c43f8edf8fc2?pid=GWNHHF6B89JNZHVB|391
+1797524327|https://www.flipkart.com/priniti-anarkali-gown/p/itm996f683134150?pid=GWNHMFVWBVBTDVFP|353
+1797524330|https://www.flipkart.com/nikhat-anarkali-gown/p/itm9642b8392dd08?pid=GWNGRRXEBBKHUSTD|277
+1797524334|https://www.flipkart.com/kivicreations-straight-gown/p/itm416d3049727a5?pid=GWNHHHCYK7RGMGCR|357
+1797524338|https://www.flipkart.com/nautiful-flared-a-line-gown/p/itm7db96b9ab3f52?pid=GWNHJJW6H6WDJ4PS|403
+1797524342|https://www.flipkart.com/eshanay-enterprise-flared-a-line-gown/p/itm887d6be8520e6?pid=GWNGX58GJKE6FAUM|420
+1797524346|https://www.flipkart.com/priniti-anarkali-gown/p/itm7ec30c6bb14dd?pid=GWNHM2XVX43ZRRMH|353
