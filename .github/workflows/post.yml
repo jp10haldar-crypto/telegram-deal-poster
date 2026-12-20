@@ -1,30 +1,33 @@
 name: Telegram Deal Poster
 
+# Each run scrapes Amazon + Flipkart and keeps posting (1 deal every POST_GAP_MINUTES)
+# for ~5h40m or until END_HOUR IST. The hourly schedule just makes sure a new run
+# is always waiting in the queue to take over when the current one finishes.
 on:
   schedule:
-    - cron: "5 * * * *"      # every hour at :05 (GitHub may start a few minutes late)
-  workflow_dispatch:          # "Run workflow" button for manual/test runs
+    - cron: "5 * * * *"
+  workflow_dispatch:          # "Run workflow" button
     inputs:
-      count:
-        description: "How many posts this run (blank = use POSTS_PER_HOUR)"
+      test_posts:
+        description: "Quick test: post this many deals and stop (blank = normal long run)"
         required: false
         default: ""
       force:
         description: "Ignore posting hours"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write             # lets the bot save posted.txt
 
-concurrency:
-  group: telegram-poster
+concurrency:                  # only one long run at a time; quick tests don't wait behind it
+  group: telegram-poster-${{ github.event.inputs.test_posts != '' && github.event.inputs.test_posts != null && 'test' || 'main' }}
   cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
 
@@ -32,26 +35,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests
+      - name: Setup
+        run: |
+          pip install requests
+          git config user.name "deal-bot"
+          git config user.email "deal-bot@users.noreply.github.com"
 
-      - name: Scrape Amazon + Flipkart deals
-        env:
-          MIN_DISCOUNT: ${{ vars.MIN_DISCOUNT }}
-          MIN_PRICE: ${{ vars.MIN_PRICE }}
-          START_HOUR: ${{ vars.START_HOUR }}
-          END_HOUR: ${{ vars.END_HOUR }}
-          FORCE_RUN: ${{ github.event.inputs.force }}
-        run: python scraper.py
-
-      - name: Post next batch
+      - name: Scrape and post deals
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          POSTS_PER_HOUR: ${{ github.event.inputs.count || vars.POSTS_PER_HOUR }}
+          TEST_POSTS: ${{ github.event.inputs.test_posts }}
+          FORCE_RUN: ${{ github.event.inputs.force }}
+          POST_GAP_MINUTES: ${{ vars.POST_GAP_MINUTES }}
+          RESCRAPE_HOURS: ${{ vars.RESCRAPE_HOURS }}
           START_HOUR: ${{ vars.START_HOUR }}
           END_HOUR: ${{ vars.END_HOUR }}
           REPOST_HOURS: ${{ vars.REPOST_HOURS }}
-          FORCE_RUN: ${{ github.event.inputs.force }}
+          MIN_DISCOUNT: ${{ vars.MIN_DISCOUNT }}
+          MIN_PRICE: ${{ vars.MIN_PRICE }}
+          PYTHONUNBUFFERED: "1"
         run: python poster.py
 
       - name: Keep deal list for viewing (Actions run → Artifacts)
@@ -66,7 +69,5 @@ jobs:
       - name: Save posted list
         if: always()
         run: |
-          git config user.name "deal-bot"
-          git config user.email "deal-bot@users.noreply.github.com"
           git add posted.txt
           git diff --cached --quiet || (git commit -m "Posted batch $(date -u +%F_%H%M)" && git pull --rebase && git push)
