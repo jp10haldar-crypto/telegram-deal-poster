@@ -1,0 +1,42 @@
+# Where to look for deals. One per line. Lines starting with # are ignored.
+#
+#   amazon: <department>      → Amazon.in "Today's Deals" in that department
+#                               (all, electronics, home & kitchen, fashion, beauty, ...
+#                                full list in scraper.py → AMAZON_DEPARTMENTS)
+#   flipkart: <search words>  → Flipkart search, 50%+ off, most popular first
+#   flipkart: <any flipkart URL>  → any Flipkart listing page you like
+#
+# Only deals with at least MIN_DISCOUNT % off (default 50) are kept.
+
+amazon: all
+amazon: electronics
+amazon: computers & accessories
+amazon: home & kitchen
+amazon: fashion
+amazon: clothing & accessories
+amazon: shoes & handbags
+amazon: beauty
+amazon: health & personal care
+amazon: sports, fitness & outdoors
+amazon: toys & games
+amazon: bags, wallets and luggage
+amazon: amazon devices & accessories
+
+flipkart: smartwatch
+flipkart: true wireless earbuds
+flipkart: bluetooth headphones
+flipkart: power bank
+flipkart: mobile accessories
+flipkart: trimmer
+flipkart: kitchen appliances
+flipkart: home decor
+flipkart: bedsheets
+flipkart: men tshirts
+flipkart: women kurta
+flipkart: men shoes
+flipkart: women sandals
+flipkart: backpacks
+flipkart: watches
+flipkart: sunglasses
+flipkart: toys
+flipkart: beauty products

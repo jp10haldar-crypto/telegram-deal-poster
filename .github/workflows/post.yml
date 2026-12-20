@@ -34,17 +34,34 @@ jobs:
 
       - run: pip install requests
 
+      - name: Scrape Amazon + Flipkart deals
+        env:
+          MIN_DISCOUNT: ${{ vars.MIN_DISCOUNT }}
+          MIN_PRICE: ${{ vars.MIN_PRICE }}
+          START_HOUR: ${{ vars.START_HOUR }}
+          END_HOUR: ${{ vars.END_HOUR }}
+          FORCE_RUN: ${{ github.event.inputs.force }}
+        run: python scraper.py
+
       - name: Post next batch
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
           POSTS_PER_HOUR: ${{ github.event.inputs.count || vars.POSTS_PER_HOUR }}
           START_HOUR: ${{ vars.START_HOUR }}
           END_HOUR: ${{ vars.END_HOUR }}
           REPOST_HOURS: ${{ vars.REPOST_HOURS }}
           FORCE_RUN: ${{ github.event.inputs.force }}
         run: python poster.py
+
+      - name: Keep deal list for viewing (Actions run → Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deals
+          path: deals.json
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Save posted list
         if: always()
