@@ -236,3 +236,6 @@
 1797767038|https://www.flipkart.com/priniti-anarkali-gown/p/itm7ec30c6bb14dd?pid=GWNHM2XVX43ZRRMH|353
 1797767041|https://www.flipkart.com/tanvastya-flared-a-line-gown/p/itm489172b0ff66a?pid=GWNHMP7MGFF6VNTH|342
 1797767045|https://www.flipkart.com/bamsom-wear-flared-a-line-gown/p/itmdc662ff0e5937?pid=GWNH7TQT7KEQF3UH|342
+1797768387|Flipkart:ETYGHVX3ZHGBMCBB|165
+1797768392|Amazon:B082QN9YYH|999
+1797768397|Flipkart:OTYHFHUQEJP8FZAA|238
