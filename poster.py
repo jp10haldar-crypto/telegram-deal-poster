@@ -187,15 +187,41 @@ def refresh_deals():
     return data
 
 
-def push_history():
-    """Commit posted.txt to GitHub so the next run knows what was already posted."""
+def _git(cmd):
+    return subprocess.run("git " + cmd, shell=True, capture_output=True, text=True)
+
+
+def sync_history(hist):
+    """
+    Merge our posted list with the one on GitHub (another run may have saved too),
+    then commit + push just posted.txt. Updates `hist` in place with the merged result.
+    """
     if not os.environ.get("GITHUB_ACTIONS") or DRY_RUN:
+        save_history(hist)
         return
-    cmds = ["git add posted.txt",
-            'git diff --cached --quiet || (git commit -q -m "Posted batch $(date -u +%F_%H%M)" '
-            "&& git pull -q --rebase && git push -q)"]
-    for c in cmds:
-        subprocess.run(c, shell=True)
+    for attempt in range(4):
+        _git("fetch -q origin main")
+        remote = _git("show origin/main:posted.txt").stdout
+        for line in remote.splitlines():
+            ts, _, key = line.strip().partition("|")
+            if ts.isdigit() and key:
+                hist[key] = max(hist.get(key, 0), int(ts))
+        save_history(hist)
+        _git("reset -q origin/main")              # start from GitHub's latest, keep our files
+        _git("add posted.txt")
+        if _git("diff --cached --quiet").returncode == 0:
+            return                                # nothing new to save
+        _git(f'commit -q -m "Posted batch {datetime.now(timezone.utc):%Y-%m-%d_%H%M}"')
+        if _git("push -q origin HEAD:main").returncode == 0:
+            return
+        print("   History push rejected, retrying…")
+        time.sleep(5 + attempt * 5)
+    print("   Could not save history to GitHub")
+
+
+def should_continue():
+    """Used by the workflow: start the next run if we're still inside posting hours."""
+    return in_hours() and not _num("TEST_POSTS", 0)
 
 
 def main():
@@ -237,6 +263,8 @@ def main():
 
             started = time.time()
             d = queue.pop(0)
+            if hist.get(deal_key(d), 0) >= time.time() - REPOST_AFTER_HOURS * 3600:
+                continue                              # posted meanwhile (e.g. by another run)
             if send(d):
                 if not DRY_RUN:
                     hist[deal_key(d)] = int(time.time())
@@ -245,14 +273,13 @@ def main():
             if test_posts and sent >= test_posts:
                 break
             if time.time() - last_push > 30 * 60:     # save progress every 30 min
-                save_history(hist)
-                push_history()
+                sync_history(hist)
                 last_push = time.time()
             gap = GAP_SECONDS if (test_posts or DRY_RUN) else POST_GAP_MINUTES * 60
             time.sleep(max(0, gap - (time.time() - started)))
     finally:
         if not DRY_RUN:
-            save_history(hist)
+            sync_history(hist)
     print(f"Done. Posted {sent} this run.")
 
 

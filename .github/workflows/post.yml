@@ -1,10 +1,14 @@
 name: Telegram Deal Poster
 
 # Each run scrapes Amazon + Flipkart and keeps posting (1 deal every POST_GAP_MINUTES)
-# for ~5h40m or until END_HOUR IST. The hourly schedule just makes sure a new run
-# is always waiting in the queue to take over when the current one finishes.
+# for ~5h40m or until END_HOUR IST, then starts the next run itself if still in hours.
+# The schedule is only a backup (GitHub often skips scheduled runs): extra tries
+# around 8 AM IST to start the day, and hourly in case the chain ever breaks.
 on:
   schedule:
+    - cron: "33 2 * * *"      # 08:03 IST
+    - cron: "47 2 * * *"      # 08:17 IST
+    - cron: "13 3 * * *"      # 08:43 IST
     - cron: "5 * * * *"
   workflow_dispatch:          # "Run workflow" button
     inputs:
@@ -19,6 +23,7 @@ on:
 
 permissions:
   contents: write             # lets the bot save posted.txt
+  actions: write              # lets a run start the next run
 
 concurrency:                  # only one long run at a time; quick tests don't wait behind it
   group: telegram-poster-${{ github.event.inputs.test_posts != '' && github.event.inputs.test_posts != null && 'test' || 'main' }}
@@ -59,7 +64,7 @@ jobs:
 
       - name: Keep deal list for viewing (Actions run → Artifacts)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: deals
           path: deals.json
@@ -68,6 +73,18 @@ jobs:
 
       - name: Save posted list
         if: always()
+        run: python -c "import poster; poster.sync_history(poster.load_history())"
+
+      - name: Start next run (if still within posting hours)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START_HOUR: ${{ vars.START_HOUR }}
+          END_HOUR: ${{ vars.END_HOUR }}
+          TEST_POSTS: ${{ github.event.inputs.test_posts }}
         run: |
-          git add posted.txt
-          git diff --cached --quiet || (git commit -m "Posted batch $(date -u +%F_%H%M)" && git pull --rebase && git push)
+          if python -c "import poster, sys; sys.exit(0 if poster.should_continue() else 1)"; then
+            gh workflow run post.yml --ref main && echo "Next run queued"
+          else
+            echo "Posting hours over (or test run) — not starting another run"
+          fi
